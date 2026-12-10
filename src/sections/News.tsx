@@ -1,7 +1,20 @@
 import { useEffect, useRef, useState } from 'react';
 import { FileText, Mic, BookCheck } from 'lucide-react';
 
+const base = import.meta.env.BASE_URL;
+
 const newsItems = [
+  {
+    date: 'Dec 2026',
+    icon: Mic,
+    content:
+      "I participated in the Doctoral Consortium at the 2026 Summit on Responsible Computing, AI, and Society (RCAIS) at Georgia Tech, where I gave a lightning talk and presented a poster 'Carrying Agency Forward: How Middle Schoolers Move from Telling Data Stories at Summer Camp to Using Data in Their Lives'!",
+    highlight: false,
+    links: [
+      { label: 'Poster (PDF)', href: `${base}document/poster/RCAIS2026.pdf` },
+      { label: 'RCAIS 2026', href: 'https://rcais.computing.gatech.edu/' },
+    ],
+  },
   {
     date: 'April 2026',
     icon: BookCheck,
@@ -128,6 +141,21 @@ export default function News() {
                 {item.date}
               </span>
               <p className="text-[#333] leading-relaxed">{item.content}</p>
+              {item.links && item.links.length > 0 && (
+                <div className="flex flex-wrap gap-3 mt-2">
+                  {item.links.map((link) => (
+                    <a
+                      key={link.href}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="text-sm font-medium text-[#6b8e6b] hover:underline"
+                    >
+                      [{link.label}]
+                    </a>
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         ))}
